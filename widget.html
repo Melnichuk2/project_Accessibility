@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демо-сторінка курсу з віджетом Sienna</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти до основного вмісту</a>
+
+  <header class="site-header">
+    <span class="site-header__brand">Курс «Основи алгоритмів»</span>
+    <nav class="site-nav" aria-label="Сторінки демо">
+      <a href="index.html">Власна панель</a>
+      <a href="widget.html" aria-current="page">Віджет Sienna</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <article id="article">
+      <h1>Тема 1. Що таке алгоритм</h1>
+      <p>
+        Алгоритм — це скінченна послідовність чітких кроків, яка веде від вхідних даних
+        до результату. Кожен крок має бути зрозумілим і виконуваним, а загальна кількість
+        кроків — скінченною.
+      </p>
+
+      <div class="figure" role="img" aria-label="Схема: вхідні дані, обробка, результат">
+        [ Схема: вхід → обробка → результат ]<br>
+        Текстовий опис: дані надходять на вхід, проходять послідовність кроків і дають результат.
+      </div>
+
+      <h2 class="section-title">Властивості алгоритму</h2>
+      <p>
+        Основні властивості: <strong>дискретність</strong> (поділ на окремі кроки),
+        <strong>детермінованість</strong> (однозначність кожного кроку),
+        <strong>результативність</strong> (отримання відповіді за скінченну кількість кроків)
+        та <strong>масовість</strong> (придатність для цілого класу задач).
+      </p>
+
+      <h2 class="section-title">Приклад: пошук найбільшого числа</h2>
+      <p>
+        Беремо перше число як поточний максимум. Порівнюємо його з кожним наступним:
+        якщо наступне більше, воно стає новим максимумом. Після перегляду всіх чисел
+        максимум знайдено.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Таблиця 1. Хід виконання для набору 3, 7, 2, 9, 4</caption>
+          <thead>
+            <tr>
+              <th scope="col">Крок</th>
+              <th scope="col">Число</th>
+              <th scope="col">Максимум</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>3</td><td>3</td></tr>
+            <tr><td>2</td><td>7</td><td>7</td></tr>
+            <tr><td>3</td><td>2</td><td>7</td></tr>
+            <tr><td>4</td><td>9</td><td>9</td></tr>
+            <tr><td>5</td><td>4</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <h2 class="section-title">Відеозапис лекції: субтитри та транскрипт</h2>
+    <div class="card" aria-label="Приклад субтитрів">
+      <p>
+        Субтитри у форматі WebVTT, створені сервісом OpenAI Whisper та перевірені викладачем.
+        У реальному курсі файл підключається до відео елементом
+        <code>&lt;track kind="captions" srclang="uk"&gt;</code>.
+      </p>
+      <code class="cue">00:00:01.000 --> 00:00:04.200<br>Сьогодні ми розберемо, що таке алгоритм.</code>
+      <code class="cue">00:00:04.400 --> 00:00:08.000<br>Алгоритм — це скінченна послідовність кроків.</code>
+    </div>
+
+    <h2 class="section-title">Альтернативні формати матеріалу</h2>
+    <ul>
+      <li>Аудіоверсія статті (ElevenLabs, NotebookLM) — для студентів із порушенням зору.</li>
+      <li>Файл у форматі Брайля <code>.brf</code> (Liblouis) — для роботи з брайлівським дисплеєм або друку.</li>
+      <li>Текстовий транскрипт лекції — для студентів із порушенням слуху.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">Демонстраційна сторінка до кваліфікаційної роботи. Панель доступності: готовий віджет Sienna (MIT).</footer>
+
+  <script src="js/sienna-uk.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демо-сторінка курсу з власною панеллю доступності</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти до основного вмісту</a>
+
+  <header class="site-header">
+    <span class="site-header__brand">Курс «Основи алгоритмів»</span>
+    <nav class="site-nav" aria-label="Сторінки демо">
+      <a href="index.html" aria-current="page">Власна панель</a>
+      <a href="widget.html">Віджет Sienna</a>
+    </nav>
+  </header>
+
+  <button class="menu-button" id="panel-toggle" type="button" aria-expanded="false" aria-controls="panel" aria-label="Відкрити меню доступності" title="Alt + A">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5h14M12 8.5V14m0 0-3.5 7M12 14l3.5 7"/></svg>
+  </button>
+
+  <aside class="menu" id="panel" aria-labelledby="panel-title" hidden>
+    <header class="menu__header">
+      <h2 class="menu__title" id="panel-title">Меню доступності</h2>
+      <div class="menu__actions">
+        <button class="round-btn" type="button" data-action="reset" aria-label="Скинути налаштування" title="Скинути налаштування"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg></button>
+        <button class="round-btn" id="panel-close" type="button" aria-label="Закрити" title="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </header>
+
+    <div class="menu__content">
+      <section class="menu__card">
+        <h3 class="menu__card-title">Розмір тексту</h3>
+        <div class="stepper">
+          <button class="round-btn" id="font-decrease" type="button" aria-label="Зменшити шрифт">−</button>
+          <output class="stepper__value" id="font-value" aria-live="polite">100%</output>
+          <button class="round-btn" id="font-increase" type="button" aria-label="Збільшити шрифт">+</button>
+        </div>
+      </section>
+
+      <section class="menu__card">
+        <h3 class="menu__card-title">Кольорова схема</h3>
+        <div class="tiles">
+        <button class="tile" type="button" data-scheme="" aria-pressed="false">
+          <span class="tile__icon" aria-hidden="true">◐</span>
+          <span class="tile__label">Стандартна</span>
+        </button>
+        <button class="tile" type="button" data-scheme="contrast" aria-pressed="false">
+          <span class="tile__icon" aria-hidden="true">◑</span>
+          <span class="tile__label">Біле на чорному</span>
+        </button>
+        <button class="tile" type="button" data-scheme="yellow" aria-pressed="false">
+          <span class="tile__icon" aria-hidden="true">Aa</span>
+          <span class="tile__label">Чорне на жовтому</span>
+        </button>
+        <button class="tile" type="button" data-scheme="mono" aria-pressed="false">
+          <span class="tile__icon" aria-hidden="true">◎</span>
+          <span class="tile__label">Чорно-біла</span>
+        </button>
+        </div>
+      </section>
+
+      <section class="menu__card">
+        <h3 class="menu__card-title">Читабельність</h3>
+        <div class="tiles">
+        <button class="tile" type="button" data-toggle="spacing" aria-pressed="false">
+          <span class="tile__icon" aria-hidden="true">↔</span>
+          <span class="tile__label">Збільшені інтервали</span>
+        </button>
+        <button class="tile" type="button" data-toggle="dyslexiaFont" aria-pressed="false">
+          <span class="tile__icon" aria-hidden="true">Дд</span>
+          <span class="tile__label">Шрифт для дислексії</span>
+        </button>
+        <button class="tile" type="button" data-toggle="highlightLinks" aria-pressed="false">
+          <span class="tile__icon" aria-hidden="true">🔗</span>
+          <span class="tile__label">Виділити посилання</span>
+        </button>
+        <button class="tile" type="button" data-toggle="hideImages" aria-pressed="false">
+          <span class="tile__icon" aria-hidden="true">▣</span>
+          <span class="tile__label">Сховати зображення</span>
+        </button>
+        <button class="tile" type="button" data-toggle="readingGuide" aria-pressed="false">
+          <span class="tile__icon" aria-hidden="true">☰</span>
+          <span class="tile__label">Читальна лінійка</span>
+        </button>
+        <button class="tile" type="button" data-toggle="stopMotion" aria-pressed="false">
+          <span class="tile__icon" aria-hidden="true">⏸</span>
+          <span class="tile__label">Зупинити анімації</span>
+        </button>
+        <button class="tile" type="button" data-toggle="bigCursor" aria-pressed="false">
+          <span class="tile__icon" aria-hidden="true">➤</span>
+          <span class="tile__label">Великий курсор</span>
+        </button>
+        </div>
+      </section>
+
+      <section class="menu__card">
+        <h3 class="menu__card-title">Озвучення (синтез мовлення браузера)</h3>
+        <div class="tiles">
+        <button class="tile" type="button" id="speech-read">
+          <span class="tile__icon" aria-hidden="true">▶</span>
+          <span class="tile__label">Озвучити статтю</span>
+        </button>
+        <button class="tile" type="button" id="speech-selection">
+          <span class="tile__icon" aria-hidden="true">✎</span>
+          <span class="tile__label">Озвучити виділене</span>
+        </button>
+        <button class="tile" type="button" id="speech-stop">
+          <span class="tile__icon" aria-hidden="true">■</span>
+          <span class="tile__label">Зупинити</span>
+        </button>
+        </div>
+      </section>
+      <p class="menu__status" id="speech-status" role="status"></p>
+
+      <button class="menu__reset" type="button" data-action="reset">Скинути налаштування</button>
+    </div>
+
+    <footer class="menu__footer">
+      <span>Гаряча клавіша: Alt + A</span>
+      <span class="menu__brand">Власна панель доступності</span>
+    </footer>
+  </aside>
+  <div class="menu-overlay" id="panel-overlay" hidden></div>
+
+  <main id="content">
+    <article id="article">
+      <h1>Тема 1. Що таке алгоритм</h1>
+      <p>
+        Алгоритм — це скінченна послідовність чітких кроків, яка веде від вхідних даних
+        до результату. Кожен крок має бути зрозумілим і виконуваним, а загальна кількість
+        кроків — скінченною.
+      </p>
+
+      <div class="figure" role="img" aria-label="Схема: вхідні дані, обробка, результат">
+        [ Схема: вхід → обробка → результат ]<br>
+        Текстовий опис: дані надходять на вхід, проходять послідовність кроків і дають результат.
+      </div>
+
+      <h2 class="section-title">Властивості алгоритму</h2>
+      <p>
+        Основні властивості: <strong>дискретність</strong> (поділ на окремі кроки),
+        <strong>детермінованість</strong> (однозначність кожного кроку),
+        <strong>результативність</strong> (отримання відповіді за скінченну кількість кроків)
+        та <strong>масовість</strong> (придатність для цілого класу задач).
+      </p>
+
+      <h2 class="section-title">Приклад: пошук найбільшого числа</h2>
+      <p>
+        Беремо перше число як поточний максимум. Порівнюємо його з кожним наступним:
+        якщо наступне більше, воно стає новим максимумом. Після перегляду всіх чисел
+        максимум знайдено.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Таблиця 1. Хід виконання для набору 3, 7, 2, 9, 4</caption>
+          <thead>
+            <tr>
+              <th scope="col">Крок</th>
+              <th scope="col">Число</th>
+              <th scope="col">Максимум</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>3</td><td>3</td></tr>
+            <tr><td>2</td><td>7</td><td>7</td></tr>
+            <tr><td>3</td><td>2</td><td>7</td></tr>
+            <tr><td>4</td><td>9</td><td>9</td></tr>
+            <tr><td>5</td><td>4</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <h2 class="section-title">Відеозапис лекції: субтитри та транскрипт</h2>
+    <div class="card" aria-label="Приклад субтитрів">
+      <p>
+        Субтитри у форматі WebVTT, створені сервісом OpenAI Whisper та перевірені викладачем.
+        У реальному курсі файл підключається до відео елементом
+        <code>&lt;track kind="captions" srclang="uk"&gt;</code>.
+      </p>
+      <code class="cue">00:00:01.000 --> 00:00:04.200<br>Сьогодні ми розберемо, що таке алгоритм.</code>
+      <code class="cue">00:00:04.400 --> 00:00:08.000<br>Алгоритм — це скінченна послідовність кроків.</code>
+    </div>
+
+    <h2 class="section-title">Альтернативні формати матеріалу</h2>
+    <ul>
+      <li>Аудіоверсія статті (ElevenLabs, NotebookLM) — для студентів із порушенням зору.</li>
+      <li>Файл у форматі Брайля <code>.brf</code> (Liblouis) — для роботи з брайлівським дисплеєм або друку.</li>
+      <li>Текстовий транскрипт лекції — для студентів із порушенням слуху.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">Демонстраційна сторінка до кваліфікаційної роботи. Гаряча клавіша панелі: Alt + A.</footer>
+
+  <script src="js/panel.js"></script>
+</body>
+</html>
